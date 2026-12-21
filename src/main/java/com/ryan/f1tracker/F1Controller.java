@@ -32,8 +32,13 @@ public class F1Controller {
     }
 
     @GetMapping("/standings/{season}")
-    public Standings standings(@PathVariable int season) throws IOException, InterruptedException {
+    public Standings standings(@PathVariable String season) throws IOException, InterruptedException {
         return client.getDriverStandings(season);
+    }
+
+    @GetMapping("/results/latest")
+    public Race latestResults() throws IOException, InterruptedException {
+        return client.getLastRace();
     }
 
     @ExceptionHandler({ IOException.class, InterruptedException.class })

@@ -14,6 +14,13 @@ public class Driver {
     private double currentPoints;
     private int wins;
     private int position; 
+    private int laps;
+    private String raceTime = "";
+    private String status = "";
+    private String fastestLap = "";
+    private int fastestRank;
+
+
 
     private List<Integer> recentFinishes;
     private int qualifyingPosition;
@@ -97,6 +104,26 @@ public class Driver {
         return qualifyingPosition;
     }
 
+    public int getLaps() {
+        return laps;
+    }
+
+    public String getRaceTime() {
+        return raceTime;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public String getFastestLap() {
+        return fastestLap;
+    }
+
+    public int getFastestRank() {
+        return fastestRank;
+    }
+
     public void setTeam(String team) {
         this.team = team;
     }
@@ -115,5 +142,25 @@ public class Driver {
 
     public void setQualifyingPosition(int position) {
         this.qualifyingPosition = position;
+    }
+
+    public void setLaps(int laps) {
+        this.laps = laps;
+    }
+
+    public void setRaceTime(String raceTime) {
+        this.raceTime = raceTime;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void setFastestLap(String fastestLap) {
+        this.fastestLap = fastestLap;
+    }
+
+    public void setFastestRank(int fastestRank) {
+        this.fastestRank = fastestRank;
     }
 }

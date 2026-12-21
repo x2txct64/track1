@@ -47,21 +47,35 @@ public class JolpicaClient {
         return mapper.readTree(fetchJson(path));
     }
 
+    private Race parseRace(JsonNode r) {
+        return new Race(
+            r.path("season").asInt(),
+            r.path("round").asInt(),
+            r.path("raceName").asText(""),
+            r.at("/Circuit/circuitName").asText(""),
+            r.at("/Circuit/Location/locality").asText(""),
+            r.at("/Circuit/Location/country").asText(""),
+            r.path("date").asText(""),
+            r.path("time").asText(""));
+    }
+
+    private Driver parseDriver(JsonNode d) {
+        return new Driver(
+            d.path("driverId").asText(""),
+            d.path("givenName").asText(""),
+            d.path("familyName").asText(""),
+            d.path("code").asText(""),
+            d.path("nationality").asText(""),
+            d.path("permanentNumber").asInt(0));
+    }
+
     @Cacheable("races")
     public List<Race> getRaces(int season) throws IOException, InterruptedException {
         JsonNode tree = fetchTree(season + ".json");
         List<Race> races = new ArrayList<>();
 
         for (JsonNode r : tree.at("/MRData/RaceTable/Races")) {
-            races.add(new Race(
-                r.path("season").asInt(),
-                r.path("round").asInt(),
-                r.path("raceName").asText(""),
-                r.at("/Circuit/circuitName").asText(""),
-                r.at("/Circuit/Location/locality").asText(""),
-                r.at("/Circuit/Location/country").asText(""),
-                r.path("date").asText(""),
-                r.path("time").asText("")));
+            races.add(parseRace(r));
         }
         return races;
     }
@@ -72,37 +86,25 @@ public class JolpicaClient {
         List<Driver> drivers = new ArrayList<>();
 
         for (JsonNode d : tree.at("/MRData/DriverTable/Drivers")) {
-            drivers.add(new Driver(
-                d.path("driverId").asText(""),
-                d.path("givenName").asText(""),
-                d.path("familyName").asText(""),
-                d.path("code").asText(""),
-                d.path("nationality").asText(""),
-                d.path("permanentNumber").asInt(0)));
+            drivers.add(parseDriver(d));
         }
 
         return drivers;
     }
 
     @Cacheable("standings")
-    public Standings getDriverStandings(int season) throws IOException, InterruptedException {
+    public Standings getDriverStandings(String season) throws IOException, InterruptedException {
         JsonNode tree = fetchTree(season + "/driverStandings.json");
         JsonNode list = tree.at("/MRData/StandingsTable/StandingsLists/0");
 
         Standings standings = new Standings(
-            list.path("season").asInt(season),
+            list.path("season").asInt(0),
             list.path("round").asInt(0));
 
         for (JsonNode n : list.path("DriverStandings")) {
             JsonNode d = n.path("Driver");
 
-        Driver driver = new Driver(
-            d.path("driverId").asText(""),
-            d.path("givenName").asText(""),
-            d.path("familyName").asText(""),
-            d.path("code").asText(""),
-            d.path("nationality").asText(""),
-            d.path("permanentNumber").asInt(0));
+        Driver driver = parseDriver(d);
 
         JsonNode constructors = n.path("Constructors");
         if (constructors.size() > 0) {
@@ -117,5 +119,31 @@ public class JolpicaClient {
         }
         return standings;
     }
+
+    @Cacheable("lastResult")
+    public Race getLastRace() throws IOException, InterruptedException {
+        JsonNode r = fetchTree("current/last/results.json").at("/MRData/RaceTable/Races/0");
+        Race race = parseRace(r);
+
+        List<Driver> finishers = new ArrayList<>();
+        for (JsonNode n : r.path("Results")) {
+            Driver driver = parseDriver(n.path("Driver"));
+            driver.setTeam(n.at("/Constructor/name").asText(""));
+            driver.setPosition(n.path("position").asInt());
+            driver.setQualifyingPosition(n.path("grid").asInt());
+            driver.setCurrentPoints(n.path("points").asInt());
+            driver.setLaps(n.path("laps").asInt());
+            driver.setStatus(n.path("status").asText(""));
+            driver.setRaceTime(n.at("/Time/time").asText(""));
+            driver.setFastestLap(n.at("/FastestLap/Time/time").asText(""));
+            driver.setFastestRank(n.at("/FastestLap/rank").asInt(0));
+            finishers.add(driver);
+        }
+
+        race.setActualResult(finishers);
+        return race;
+    }
+
+
 
 }

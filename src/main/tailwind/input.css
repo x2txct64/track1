@@ -1,1 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
 @import "tailwindcss";
+
+@custom-variant current (&[aria-current="page"]);
+
+@theme {
+  --font-sans: 'Barlow', Arial, sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+
+  --color-canvas: #101013;
+  --color-ink: #eeeeef;
+  --color-muted: #898990;
+  --color-brand: #ed3732;
+  --color-line: #29292f;
+
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 800px;
+  --breakpoint-lg: 1100px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+  }
+
+  html {
+    line-height: normal;
+    font-synthesis: none;
+    scroll-behavior: smooth;
+    scroll-padding-top: 28px;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    @apply cursor-pointer;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-2 outline-offset-[7px] outline-brand;
+  }
+
+  ::selection {
+    @apply bg-[#98312f] text-white;
+  }
+
+  html.motion-off {
+    scroll-behavior: auto;
+  }
+
+  :where(.motion-off) *,
+  :where(.motion-off) *::before,
+  :where(.motion-off) *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .podium-card {
+    @apply relative isolate overflow-hidden rounded-[5px] border border-line bg-[linear-gradient(135deg,#ffffff03,transparent_80%)] p-6 transition duration-250 hover:-translate-y-[3px] hover:border-[#49414a] max-lg:p-5 max-[700px]:p-[17px] max-sm:p-[21px];
+  }
+
+  .podium-card.is-winner {
+    @apply border-[#673330] bg-[linear-gradient(130deg,#ed37320b,transparent_85%)] before:absolute before:top-0 before:left-6 before:h-0.5 before:w-[33px] before:bg-brand;
+  }
+
+  .podium-label {
+    @apply mb-[27px] flex items-center gap-2.5 text-[8px] tracking-[1.4px] text-[#92929c] max-[700px]:gap-1.5 max-[700px]:text-[7px] max-[700px]:tracking-[1px] max-sm:mb-[19px] max-sm:text-[8px];
+  }
+
+  .podium-position {
+    @apply text-[11px] font-semibold tracking-normal text-[#d2d2d8];
+  }
+
+  .is-winner .podium-position {
+    @apply text-[#f15a54];
+  }
+
+  .podium-watermark {
+    @apply absolute top-[30px] right-[15px] -z-1 text-[130px] leading-none font-bold tracking-[-7px] text-[#ffffff03] select-none max-sm:top-5 max-sm:right-[22px] max-sm:text-[160px];
+  }
+
+  .podium-given-name {
+    @apply mb-0.5 text-[13px] text-[#a8a8b1];
+  }
+
+  .podium-family-name {
+    @apply mb-[13px] text-[clamp(23px,2.5vw,35px)] leading-[1.15] font-semibold tracking-[-.9px] [overflow-wrap:anywhere] max-sm:text-[31px];
+  }
+
+  .team-label {
+    @apply inline-flex items-center gap-2 text-[11px] text-[#9a9aa4];
+  }
+
+  .team-swatch {
+    @apply inline-block h-2.5 w-[3px] shrink-0 rounded-[1px] bg-[var(--team-color,#8d8d97)];
+  }
+
+  .podium-bottom {
+    @apply mt-[26px] flex items-baseline justify-between gap-3 border-t border-[#ffffff09] pt-4 max-[700px]:flex-wrap max-[700px]:gap-2 max-sm:mt-5;
+  }
+
+  .podium-time {
+    @apply text-[15px] tracking-[.3px] tabular-nums max-[700px]:text-[13px] max-sm:text-[15px];
+  }
+
+  .podium-points {
+    @apply text-[9px] whitespace-nowrap text-[#92929c];
+  }
+
+  .podium-points strong {
+    @apply mr-[3px] text-[14px] font-semibold text-[#dedee3];
+  }
+
+  .results-table td {
+    @apply border-t border-[#25252b] px-[18px] py-[15px] whitespace-nowrap text-[#a2a2ad] max-lg:px-[13px] last:pr-6 last:text-right;
+  }
+
+  .results-table td.empty-result {
+    @apply px-6 py-10 text-center;
+  }
+
+  .results-table tbody tr {
+    @apply transition-colors duration-200 hover:bg-[#ffffff03];
+  }
+
+  .result-position {
+    @apply font-semibold text-[#dedee4];
+  }
+
+  .podium-row .result-position {
+    @apply text-[#ed7771];
+  }
+
+  .driver-name {
+    @apply font-medium text-[#e1e1e7];
+  }
+
+  .driver-number {
+    @apply inline-block min-w-[27px] text-[10px] text-[#81818c];
+  }
+
+  .positions-gained {
+    @apply text-[#93b3a0];
+  }
+
+  .positions-lost {
+    @apply text-[#cf8882];
+  }
+
+  .race-time {
+    @apply text-[#c6c6cf];
+  }
+
+  .scored-points {
+    @apply font-semibold text-[#e7e7ec];
+  }
+}

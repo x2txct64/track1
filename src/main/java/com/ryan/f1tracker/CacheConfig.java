@@ -21,7 +21,8 @@ public class CacheConfig {
         manager.setCaches(java.util.List.of(
             build("standings", Duration.ofMinutes(30)),
             build("races", Duration.ofHours(24)),      
-            build("drivers", Duration.ofHours(24)))); 
+            build("drivers", Duration.ofHours(24)),
+            build("lastResult", Duration.ofMinutes(30))));
         return manager;
     }
 
