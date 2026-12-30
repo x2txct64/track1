@@ -25,4 +25,14 @@ public class PageController {
     public String drivers() {
         return "drivers";
     }
+
+    @GetMapping("/teams")
+    public String teams() {
+        return "teams";
+    }
+
+    @GetMapping("/drivers/compare")
+    public String compareDrivers() {
+        return "compare-drivers";
+    }
 }

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api")
@@ -34,6 +35,19 @@ public class F1Controller {
     @GetMapping("/standings/{season}")
     public Standings standings(@PathVariable String season) throws IOException, InterruptedException {
         return client.getDriverStandings(season);
+    }
+
+    @GetMapping("/drivers/{season}/progress")
+    public SeasonProgress seasonProgress(@PathVariable String season) throws IOException, InterruptedException {
+        if (!season.matches("current|\\d{4}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid season");
+        }
+        return client.getSeasonProgress(season);
+    }
+
+    @GetMapping("/teams/{season}")
+    public TeamStandings teams(@PathVariable String season) throws IOException, InterruptedException {
+        return client.getConstructorStandings(season);
     }
 
     @GetMapping("/results/latest")

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101013">
+  <meta name="description" content="Compare how Formula 1 drivers' championship points built up round by round.">
+  <title>Compare Drivers</title>
+  <link rel="stylesheet" href="/css/tailwind.css">
+  <style>
+    .viz-root {
+      --surface-1: #101013;
+      --text-primary: #eeeeef;
+      --text-secondary: #898990;
+      --grid: #29292f;
+    }
+  </style>
+  <script src="/common.js" defer></script>
+  <script src="/compare-drivers.js" defer></script>
+</head>
+<body>
+  <a class="fixed -top-20 left-5 z-10 bg-brand p-3.5 focus:top-3" href="#main">Skip to content</a>
+  <div th:replace="~{fragments/glow :: page-glow}"></div>
+  <div class="relative mx-auto max-w-[1440px] px-[68px] max-lg:px-10 max-md:px-7 max-sm:px-[23px]">
+    <header th:replace="~{fragments/header :: site-header('drivers-compare')}"></header>
+
+    <main class="min-h-[calc(100vh-180px)] pt-[50px] pb-10" id="main" aria-busy="true">
+      <h1 class="mb-[17px] text-[clamp(36px,4.5vw,64px)] leading-[1.06] font-semibold tracking-[-2px]">Compare drivers</h1>
+      <p class="mb-[33px] min-h-[20px] text-[13px] text-muted" id="compare-subtitle"></p>
+
+      <div id="loading-state" class="flex justify-center py-24" role="status">
+        <span class="size-9 animate-spin rounded-full border-[3px] border-brand/20 border-t-brand" aria-hidden="true"></span>
+        <span class="sr-only">Loading the season…</span>
+      </div>
+
+      <section id="error-state" role="alert" hidden class="rounded-[5px] border border-line px-[30px] py-[50px] text-center">
+        <h2 class="mb-3 text-[25px] font-medium">We couldn’t load the drivers.</h2>
+        <p class="mb-[26px] text-[13px] text-muted" id="error-message"></p>
+        <button id="retry-button" class="rounded-[4px] border border-[#f44a44] bg-brand px-[19px] py-[15px] text-[12px] font-semibold">Try again</button>
+      </section>
+
+      <section id="compare-content" class="viz-root" hidden>
+        <figure class="rounded-[5px] border border-line bg-[var(--surface-1)] p-6 max-sm:p-4">
+          <div class="relative transition-opacity duration-200" id="chart-frame">
+            <div id="chart" tabindex="0" class="outline-offset-4"></div>
+            <div id="chart-tooltip" class="pointer-events-none absolute z-10 hidden min-w-[190px] max-w-[min(520px,90%)] rounded-[5px] border border-line bg-[#17171b] px-3.5 py-3 shadow-[0_12px_30px_#00000080]" role="presentation"></div>
+          </div>
+
+        </figure>
+      </section>
+    </main>
+
+    <footer class="flex items-center justify-between gap-5 border-t border-line pt-6 pb-7 text-[10px] text-[#81818b]">
+      <p>Made by Ryan Njoroge.</p>
+      <p>Not affiliated with Formula 1.</p>
+      <span class="text-[8px] tracking-[1.2px] max-sm:hidden">F1 TRACKER</span>
+    </footer>
+  </div>
+</body>
+</html>

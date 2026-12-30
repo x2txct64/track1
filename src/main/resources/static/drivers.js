@@ -18,6 +18,7 @@ async function loadDrivers() {
     if (!drivers || drivers.length === 0) throw new Error("No drivers are available yet.");
 
     $("drivers-subtitle").textContent =
+      `${drivers.length} drivers on the ${standings.season} grid, grouped by team.`;
     renderGrid(drivers);
     showState("content");
   } catch (err) {
@@ -26,8 +27,21 @@ async function loadDrivers() {
   }
 }
 
+function groupByTeam(list) {
+  const order = [];
+  const byTeam = {};
+  for (const d of list) {
+    if (!byTeam[d.team]) {
+      byTeam[d.team] = [];
+      order.push(d.team);
+    }
+    byTeam[d.team].push(d);
+  }
+  return order.flatMap((team) => byTeam[team]);
+}
+
 function renderGrid(list) {
-  $("drivers-grid").innerHTML = list.map((d) => `
+  $("drivers-grid").innerHTML = groupByTeam(list).map((d) => `
     <article class="relative overflow-hidden rounded-[5px] border border-line bg-[#ffffff02] p-6 pl-7">
       ${teamNotch(d.team, "inset-y-0")}
       <div class="flex items-start justify-between gap-3">
@@ -36,10 +50,9 @@ function renderGrid(list) {
       </div>
       <h2 class="mt-6 text-[19px] font-semibold tracking-[-.3px]">${esc(d.name)}</h2>
       <p class="mt-1 text-[12px] text-muted">${esc(d.team)}</p>
+      <p class="mt-5 text-[10px] tracking-[1px] text-[#85858f]">${esc(d.nationality.toUpperCase())}</p>
     </article>
   `).join("");
-
-  $("result-count").textContent = `Showing ${list.length} of ${drivers.length} drivers.`;
 }
 
 $("driver-search").addEventListener("input", (event) => {

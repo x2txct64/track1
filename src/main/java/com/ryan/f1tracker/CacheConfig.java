@@ -22,7 +22,9 @@ public class CacheConfig {
             build("standings", Duration.ofMinutes(30)),
             build("races", Duration.ofHours(24)),      
             build("drivers", Duration.ofHours(24)),
-            build("lastResult", Duration.ofMinutes(30))));
+            build("lastResult", Duration.ofMinutes(30)),
+            build("teams", Duration.ofMinutes(30)),
+            build("seasonProgress", Duration.ofMinutes(30))));
         return manager;
     }
 
