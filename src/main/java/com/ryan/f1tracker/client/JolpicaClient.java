@@ -7,6 +7,7 @@ import com.ryan.f1tracker.model.Standings;
 import com.ryan.f1tracker.model.TeamStandings;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -51,16 +52,25 @@ public class JolpicaClient {
     }
 
     private void loadStore() {
-        if (!Files.exists(storeFile)) {
-            return;
-        }
         try {
-            JsonNode stored = mapper.readTree(storeFile.toFile());
+            JsonNode stored = readStored();
+            if (stored == null) {
+                return;
+            }
             finishedRounds.putAll(mapper.convertValue(stored.path("drivers"), ROUND_MAPS));
             finishedTeamRounds.putAll(mapper.convertValue(stored.path("teams"), ROUND_MAPS));
             stored.path("pages").properties().forEach(e -> lastGood.put(e.getKey(), e.getValue()));
         } catch (IOException e) {
             System.err.println("Could not read " + storeFile + ": " + e.getMessage());
+        }
+    }
+
+    private JsonNode readStored() throws IOException {
+        if (Files.exists(storeFile)) {
+            return mapper.readTree(storeFile.toFile());
+        }
+        try (InputStream seed = getClass().getResourceAsStream("/seed/rounds.json")) {
+            return seed == null ? null : mapper.readTree(seed);
         }
     }
 
