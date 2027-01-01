@@ -18,7 +18,7 @@ async function loadDrivers() {
     if (!drivers || drivers.length === 0) throw new Error("No drivers are available yet.");
 
     $("drivers-subtitle").textContent =
-      `${drivers.length} drivers on the ${standings.season} grid, grouped by team.`;
+      `${drivers.length} drivers on the ${standings.season} grid.`;
     renderGrid(drivers);
     showState("content");
   } catch (err) {
