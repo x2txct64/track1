@@ -58,3 +58,9 @@ application-secret.yaml
 *.key
 *.p12
 *.jks
+
+### Local data cache ###
+data/
+
+### Node ###
+node_modules/
